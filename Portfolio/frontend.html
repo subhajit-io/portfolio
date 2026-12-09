@@ -105,9 +105,10 @@
 
     /* Layout */
     .container {
-      max-width: 1120px;
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
-      padding: 0 5vw;
+      padding: 0 clamp(20px, 2.5vw, 40px);
     }
 
     section {
@@ -134,7 +135,7 @@
 
     /* Nav */
     .nav-header {
-      padding: 32px 5vw;
+      padding: 32px clamp(20px, 2.5vw, 40px);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -205,14 +206,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 60px;
+      gap: 48px;
+      width: 100%;
+    }
+
+    .hero-grid > div:first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-grid p {
+      max-width: 85ch;
     }
 
     .hero-image-wrapper {
       position: relative;
       border-radius: 12px;
       overflow: hidden;
-      width: 280px;
+      width: 320px;
       height: 320px;
       flex-shrink: 0;
       border: 1px solid var(--border);
@@ -308,6 +319,7 @@
 
     .about-text p {
       break-inside: avoid;
+      max-width: none;
     }
 
     .about-facts {
@@ -338,7 +350,7 @@
     .project {
       margin-bottom: 84px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 48px;
       align-items: center;
     }
@@ -348,7 +360,7 @@
     }
 
     .project:nth-child(even) {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 0.9fr 1.1fr;
       direction: rtl;
     }
 
@@ -356,9 +368,13 @@
       direction: ltr;
     }
 
+    .project-info p {
+      max-width: none;
+    }
+
     .project-media {
       width: 100%;
-      aspect-ratio: 16/10;
+      height: 310px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -490,6 +506,10 @@
       font-weight: 400;
     }
 
+    .list-content p {
+      max-width: none;
+    }
+
     .list-subtitle {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
@@ -509,7 +529,7 @@
       line-height: 1.35;
       color: var(--text-main);
       font-style: italic;
-      max-width: 880px;
+      max-width: 1100px;
       margin: 0 auto 32px;
     }
 
@@ -554,6 +574,10 @@
     /* Contact */
     .contact-section h2 {
       font-size: clamp(2.6rem, 5vw, 3.8rem);
+    }
+
+    .contact-section > p {
+      max-width: none;
     }
 
     .contact-layout {
@@ -851,6 +875,14 @@
       }
       .project:nth-child(even) {
         direction: ltr;
+      }
+      .project-media {
+        height: auto;
+        aspect-ratio: 16/10;
+      }
+      .hero-image-wrapper {
+        width: 260px;
+        height: 300px;
       }
       .nav-links {
         display: none;
