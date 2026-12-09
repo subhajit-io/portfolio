@@ -106,9 +106,13 @@
     /* Layout */
     .container {
       width: 100%;
-      max-width: 100%;
+      max-width: 1500px;
       margin: 0 auto;
       padding: 0 clamp(20px, 2.5vw, 40px);
+    }
+
+    .container.hero-container {
+      max-width: 100%;
     }
 
     section {
@@ -964,7 +968,7 @@
     </div>
   </div>
 
-  <div class="container">
+  <div class="container hero-container">
     <!-- Hero Section -->
     <section class="hero" id="about">
       <div class="hero-grid">
