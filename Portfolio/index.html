@@ -938,7 +938,26 @@
       min-height: 44px;
       display: inline-flex;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      gap: 6px;
+      border-bottom: 1px solid var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .contact-dir-row a::after {
+      content: "↗";
+      font-size: 0.85em;
+      color: var(--text-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .contact-dir-row a:hover {
+      border-bottom-color: var(--text-main);
+    }
+
+    .contact-dir-row a:hover::after {
+      color: var(--text-main);
+      transform: translate(2px, -2px);
     }
 
     /* Footer */
